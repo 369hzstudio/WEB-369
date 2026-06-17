@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>369HZ Studio | Grabación, Podcast y Fotografía Premium</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat (Headers) & Open Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght=0,300;0,400;0,500;0,700;0,900;1,300&family=Open+Sans:wght=300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studioRed: '#D32F2F',      /* Color Principal */
+                        studioBlue: '#2979FF',     /* Énfasis Secundario 1 */
+                        studioYellow: '#FBC02D',   /* Énfasis Secundario 2 */
+                        studioLight: '#F5F5F5',    /* Texto */
+                        studioDark: '#080808',     /* Fondo Noche Profunda */
+                        studioGray: '#1C1C1C'      /* Fondos secundarios */
+                    },
+                    fontFamily: {
+                        sans: ['"Open Sans"', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    },
+                    letterSpacing: {
+                        ultra: '0.25em',
+                        super: '0.4em'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D32F2F;
+        }
+        
+        /* Fine lines and editorial layouts */
+        .editorial-line {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(245,245,245,0.15) 0%, rgba(245,245,245,0.02) 100%);
+        }
+        
+        /* Ambient Background Video Overlay */
+        .video-overlay {
+            background: linear-gradient(180deg, rgba(8,8,8,0.45) 0%, rgba(8,8,8,0.9) 100%);
+        }
+
+        /* Subtle glow hover effect */
+        .btn-hover-glow:hover {
+            box-shadow: 0 0 15px rgba(211, 47, 47, 0.4);
+            border-color: #D32F2F;
+        }
+    </style>
+</head>
+<body class="bg-studioDark text-studioLight font-sans overflow-x-hidden selection:bg-studioRed selection:text-white">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-studioDark/90 backdrop-blur-md border-b border-studioLight/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo (Pure Striking Typography) -->
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="font-display font-black text-xl tracking-wider text-studioLight group-hover:text-studioRed transition-colors">
+                    369HZ<span class="text-studioRed group-hover:text-studioLight transition-colors">STUDIO</span>
+                </span>
+                <span class="w-2 h-2 bg-studioRed inline-block"></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#experiencia" class="font-display text-xs uppercase tracking-ultra text-studioLight/80 hover:text-studioRed transition-colors">Experiencia</a>
+                <a href="#espacios" class="font-display text-xs uppercase tracking-ultra text-studioLight/80 hover:text-studioRed transition-colors">Espacios</a>
+                <a href="#galeria" class="font-display text-xs uppercase tracking-ultra text-studioLight/80 hover:text-studioRed transition-colors">Editorial</a>
+                <a href="#contacto" class="font-display text-xs uppercase tracking-ultra text-studioLight/80 hover:text-studioRed transition-colors">Contacto</a>
+            </nav>
+
+            <!-- Accent Button CTA leading to Assistant / WhatsApp trigger -->
+            <div class="hidden lg:flex items-center gap-4">
+                <span class="text-[10px] tracking-widest text-studioLight/40 uppercase">SMP • LIMA</span>
+                <button onclick="openNeo('¡Hola! Deseo reservar una sesión ahora.')" class="border border-studioRed hover:bg-studioRed px-5 py-2.5 text-xs font-display tracking-ultra uppercase transition-all duration-300 hover:text-white btn-hover-glow">
+                    Reservar Sesión
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-studioLight hover:text-studioRed transition-colors focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden fixed inset-x-0 top-20 bg-studioDark/95 border-b border-studioLight/10 flex flex-col p-6 space-y-6 transition-all duration-300">
+            <a href="#experiencia" class="font-display text-sm uppercase tracking-ultra text-studioLight/80 py-2 border-b border-studioLight/5" onclick="toggleMenu()">Experiencia</a>
+            <a href="#espacios" class="font-display text-sm uppercase tracking-ultra text-studioLight/80 py-2 border-b border-studioLight/5" onclick="toggleMenu()">Espacios</a>
+            <a href="#galeria" class="font-display text-sm uppercase tracking-ultra text-studioLight/80 py-2 border-b border-studioLight/5" onclick="toggleMenu()">Editorial</a>
+            <a href="#contacto" class="font-display text-sm uppercase tracking-ultra text-studioLight/80 py-2" onclick="toggleMenu()">Contacto</a>
+            <button onclick="toggleMenu(); openNeo('Deseo reservar una sesión desde mi móvil.')" class="bg-studioRed hover:bg-studioRed/80 py-3 text-center text-xs font-display tracking-ultra uppercase text-white transition-all duration-300">
+                Reservar Sesión
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (CINEMATIC INTRO) -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-black">
+        <!-- Background Video Loop -->
+        <div class="absolute inset-0 z-0">
+            <video class="w-full h-full object-cover opacity-60 filter grayscale brightness-50 contrast-125" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=1920">
+                <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=231ed6263f91572005df84b25bf3a71b26ff58e2&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 video-overlay"></div>
+        </div>
+
+        <!-- Fine subtle grid overlay -->
+        <div class="absolute inset-0 z-10 opacity-[0.03] pointer-events-none" style="background-image: linear-gradient(#f5f5f5 1px, transparent 1px), linear-gradient(90deg, #f5f5f5 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 max-w-7xl mx-auto px-6 w-full h-full flex flex-col justify-end pb-16 md:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                <div class="lg:col-span-8">
+                    <!-- Controlled Blue/Yellow accents in typography labels -->
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-1.5 h-1.5 rounded-none bg-studioBlue"></span>
+                        <span class="font-display text-[11px] tracking-super uppercase text-studioLight/60">369HZ STUDIO • SAN MARTIN DE PORRES</span>
+                        <span class="w-1.5 h-1.5 rounded-none bg-studioYellow"></span>
+                    </div>
+                    <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-8xl tracking-tight leading-none text-studioLight uppercase mb-6">
+                        EL SONIDO DE <br>
+                        <span class="text-studioRed">LA NOCHE.</span>
+                    </h1>
+                    <p class="max-w-xl text-studioLight/70 font-light text-sm md:text-base leading-relaxed mb-8">
+                        Un santuario acústico y visual de gama premium diseñado para creadores de arte y publicidad. Alquiler de salas de grabación, cabinas de podcast y estudios fotográficos en el Cono Norte de Lima.
+                    </p>
+                    
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="openNeo('Hola, deseo conocer tarifas de los espacios.')" class="bg-studioRed hover:bg-studioRed/90 text-white font-display text-xs uppercase tracking-ultra px-8 py-4 transition-all duration-300 text-center btn-hover-glow">
+                            Consultar Espacios
+                        </button>
+                        <a href="#experiencia" class="border border-studioLight/20 hover:border-studioLight/60 hover:bg-studioLight/5 text-studioLight font-display text-xs uppercase tracking-ultra px-8 py-4 transition-all duration-300 text-center">
+                            Nuestra Filosofía
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Striking Typographic Brand Card (Replaces Image Logo) -->
+                <div class="lg:col-span-4 flex lg:justify-end">
+                    <div class="border border-studioRed/30 p-6 bg-studioGray/95 backdrop-blur-md flex flex-col items-center justify-center text-center max-w-xs w-full shadow-2xl relative overflow-hidden group">
+                        <!-- Top Accent Line -->
+                        <div class="absolute top-0 left-0 w-full h-[2px] bg-studioRed"></div>
+                        
+                        <!-- Striking Text Brand Logo -->
+                        <div class="font-display font-black text-5xl tracking-tighter text-studioLight mb-1 select-none">
+                            369<span class="text-studioRed">HZ</span>
+                        </div>
+                        <div class="font-display text-xs uppercase tracking-[0.55em] text-studioYellow font-bold mb-4 select-none">
+                            STUDIO
+                        </div>
+
+                        <div class="editorial-line w-20 mb-4"></div>
+                        <span class="font-display text-[10px] tracking-widest text-studioBlue uppercase block mb-2">Sintonía Armónica</span>
+                        <p class="text-[11px] text-studioLight/60 leading-relaxed">
+                            La frecuencia que equilibra la geometría universal con el aislamiento acústico perfecto en Lima Norte.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center gap-2">
+            <span class="font-display text-[9px] tracking-super text-studioLight/40 uppercase">DESPLAZAR</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-studioLight/30 to-transparent relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-studioRed animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: LA EXPERIENCIA (FILOSOFÍA) -->
+    <section id="experiencia" class="relative py-24 md:py-32 border-b border-studioLight/10 bg-studioDark overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Line Grid Aesthetic -->
+            <div class="editorial-line mb-16"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-4">
+                    <span class="font-display text-xs uppercase tracking-super text-studioRed">01 / FILOSOFÍA DE MARCA</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight text-studioLight mt-4 leading-tight">
+                        UN CONCEPTO <br>ATEMPORAL.
+                    </h2>
+                    <div class="w-12 h-[2px] bg-studioRed mt-6"></div>
+                </div>
+                <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                    <div>
+                        <p class="text-studioLight/80 font-light leading-relaxed text-sm md:text-base">
+                            Creemos en la noche como el lienzo definitivo del artista. En el <strong class="text-studioYellow">Cono Norte</strong> de Lima, hemos establecido un refugio donde el lujo no es presunción, sino óptimo rendimiento y atmósfera inspiradora. 
+                        </p>
+                        <p class="text-studioLight/50 font-light leading-relaxed text-sm mt-4">
+                            Nuestras salas han sido sintonizadas con un diseño acústico cuidado, eliminando ruidos externos para sumergirte en un viaje enfocado exclusivamente en tu arte, publicidad o proyecto sonoro.
+                        </p>
+                    </div>
+                    <div>
+                        <ul class="space-y-6">
+                            <li class="border-b border-studioLight/10 pb-4">
+                                <span class="font-display text-[11px] tracking-wider text-studioBlue uppercase">AISLAMIENTO INTEGRAL</span>
+                                <p class="text-xs text-studioLight/60 mt-1">Sistemas de insonorización que aíslan tu música del mundo exterior.</p>
+                            </li>
+                            <li class="border-b border-studioLight/10 pb-4">
+                                <span class="font-display text-[11px] tracking-wider text-studioRed uppercase">ESTÉTICA EDITORIAL</span>
+                                <p class="text-xs text-studioLight/60 mt-1">Iluminación dinámica inteligente diseñada para capturas visuales y videos cinematográficos.</p>
+                            </li>
+                            <li class="border-b border-studioLight/10 pb-4">
+                                <span class="font-display text-[11px] tracking-wider text-studioYellow uppercase">DISEÑO ACÚSTICO</span>
+                                <p class="text-xs text-studioLight/60 mt-1">Tratamiento de difusión y absorción para un sonido limpio y profesional.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: CINEMATIC ROOMS SHOWCASE -->
+    <section id="espacios" class="relative py-24 bg-studioDark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="font-display text-xs uppercase tracking-super text-studioRed">02 / NUESTROS ESPACIOS</span>
+                    <h2 class="font-display font-black text-4xl sm:text-5xl uppercase text-studioLight tracking-tight mt-2">NÚCLEOS DE CREACIÓN</h2>
+                </div>
+                <p class="text-xs tracking-widest text-studioLight/40 uppercase mt-4 md:mt-0 font-display">SELECCIÓN DE ÉLITE</p>
+            </div>
+
+            <!-- Asymmetrical Editorial Grid -->
+            <div class="space-y-32">
+                
+                <!-- ESPACIO 1: RECORDING STUDIO -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                    <div class="lg:col-span-7 relative group overflow-hidden">
+                        <div class="border border-studioLight/10 p-2 bg-studioGray/40">
+                            <div class="relative overflow-hidden aspect-[16/9]">
+                                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=1200" alt="Sala de Grabación 369HZ" class="w-full h-full object-cover grayscale brightness-90 group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-studioDark via-transparent to-transparent opacity-80"></div>
+                                <span class="absolute bottom-4 left-4 font-display text-xs tracking-widest text-studioRed uppercase bg-studioDark/80 px-3 py-1.5 border border-studioRed/40">SALA DE GRABACIÓN</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <span class="font-display text-xs text-studioYellow uppercase tracking-widest mb-2">GRABACIÓN Y ENSAYO</span>
+                        <h3 class="font-display font-bold text-2xl md:text-3xl uppercase tracking-tight text-studioLight mb-4">SALA "RED 369"</h3>
+                        <p class="text-studioLight/70 text-sm font-light leading-relaxed mb-6">
+                            Consola de control, ambiente acústico tratado y micrófonos profesionales de alta fidelidad. Un espacio perfecto para solistas, bandas e instrumentistas que buscan registrar sus producciones con total nitidez.
+                        </p>
+                        <div class="border-t border-studioLight/10 pt-6 space-y-4">
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Capacidad</span>
+                                <span class="text-studioLight">Apta para Bandas y Solistas</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Ambiente</span>
+                                <span class="text-studioLight">Insonorización Completa</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Ideal Para</span>
+                                <span class="text-studioLight">Álbumes, Singles, Ensayos Privados</span>
+                            </div>
+                        </div>
+                        <button onclick="openNeo('Quiero consultar costos de la Sala de Grabación Red 369')" class="mt-8 border border-studioRed hover:bg-studioRed text-studioLight hover:text-white font-display text-[10px] tracking-super uppercase py-3 px-6 transition-all duration-300 self-start btn-hover-glow">
+                            Consultar Costos & Reservas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ESPACIO 2: EXECUTIVE PODCAST -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center lg:flex-row-reverse">
+                    <div class="lg:col-span-5 lg:order-2">
+                        <div class="border border-studioLight/10 p-2 bg-studioGray/40">
+                            <div class="relative overflow-hidden aspect-[16/9]">
+                                <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=1200" alt="Podcast Studio 369HZ" class="w-full h-full object-cover grayscale brightness-90 group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-studioDark via-transparent to-transparent opacity-80"></div>
+                                <span class="absolute bottom-4 left-4 font-display text-xs tracking-widest text-studioBlue uppercase bg-studioDark/80 px-3 py-1.5 border border-studioBlue/40">PODCAST EXECUTIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 lg:order-1 flex flex-col justify-center">
+                        <span class="font-display text-xs text-studioBlue uppercase tracking-widest mb-2">VOZ • MULTICÁMARA • CONTENIDO</span>
+                        <h3 class="font-display font-bold text-2xl md:text-3xl uppercase tracking-tight text-studioLight mb-4">ESTUDIO DE PODCAST</h3>
+                        <p class="text-studioLight/70 text-sm font-light leading-relaxed mb-6">
+                            Un espacio vanguardista con insonorización premium, set de iluminación regulable y micrófonos profesionales acoplados. Perfecto para transmisiones de alta gama y creadores que lideran el ecosistema digital del Cono Norte.
+                        </p>
+                        <div class="border-t border-studioLight/10 pt-6 space-y-4">
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Capacidad</span>
+                                <span class="text-studioLight">Hasta 4 Exponentes</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Video</span>
+                                <span class="text-studioLight">Soporte Multicámara Digital</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Especial para</span>
+                                <span class="text-studioLight">Podcasts, Entrevistas, Clases Master</span>
+                            </div>
+                        </div>
+                        <button onclick="openNeo('Me interesa alquilar la cabina de Podcast')" class="mt-8 border border-studioBlue hover:bg-studioBlue text-studioLight hover:text-white font-display text-[10px] tracking-super uppercase py-3 px-6 transition-all duration-300 self-start btn-hover-glow">
+                            Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ESPACIO 3: PREMIUM PHOTOGRAPHY -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                    <div class="lg:col-span-7 relative group overflow-hidden">
+                        <div class="border border-studioLight/10 p-2 bg-studioGray/40">
+                            <div class="relative overflow-hidden aspect-[16/9]">
+                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200" alt="Fotografía Premium 369HZ" class="w-full h-full object-cover grayscale brightness-90 group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-studioDark via-transparent to-transparent opacity-80"></div>
+                                <span class="absolute bottom-4 left-4 font-display text-xs tracking-widest text-studioYellow uppercase bg-studioDark/80 px-3 py-1.5 border border-studioYellow/40">ESTUDIO DE FOTOS PREMIUM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <span class="font-display text-xs text-studioRed uppercase tracking-widest mb-2">CAMPOS DIGITALES • EDITORIAL</span>
+                        <h3 class="font-display font-bold text-2xl md:text-3xl uppercase tracking-tight text-studioLight mb-4">FOTOGRAFÍA & PUBLICIDAD</h3>
+                        <p class="text-studioLight/70 text-sm font-light leading-relaxed mb-6">
+                            Ciclorama infinito equipado con difusores de luz profesionales y modeladores de ambiente. Diseñado para marcas de moda, publicidad de productos y retratos artísticos de alta calidad.
+                        </p>
+                        <div class="border-t border-studioLight/10 pt-6 space-y-4">
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Infraestructura</span>
+                                <span class="text-studioLight">Ciclorama Infinito</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Iluminación</span>
+                                <span class="text-studioLight">Sistemas de Flash y Luz Continua</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-display uppercase tracking-wider text-studioLight/60">
+                                <span>Servicios de Apoyo</span>
+                                <span class="text-studioLight">Espacio para Maquillaje y Vestuario</span>
+                            </div>
+                        </div>
+                        <button onclick="openNeo('Quiero cotizar el estudio fotográfico')" class="mt-8 border border-studioYellow hover:bg-studioYellow text-studioLight hover:text-studioDark font-display text-[10px] tracking-super uppercase py-3 px-6 transition-all duration-300 self-start btn-hover-glow font-bold">
+                            Cotizar Espacio Fotografía
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: EDITORIAL PORTFOLIO / GALLERY -->
+    <section id="galeria" class="relative py-24 bg-studioGray/30 border-t border-b border-studioLight/10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <span class="font-display text-xs uppercase tracking-super text-studioRed">03 / EXCLUSIVIDAD VISUAL</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-studioLight mt-2 mb-16">COLABORACIONES DE LA CASA</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                
+                <!-- Editorial Image Item 1 -->
+                <div class="flex flex-col group">
+                    <div class="relative overflow-hidden aspect-[3/4] border border-studioLight/10 p-2 bg-studioDark mb-6">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=600" alt="Sesión de artista" class="w-full h-full object-cover filter grayscale hover:grayscale-0 duration-500 ease-in-out">
+                        <span class="absolute top-4 right-4 text-[10px] font-display tracking-widest bg-studioDark text-studioLight px-2 py-1 uppercase">SALA DE GRABACIÓN</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-[10px] font-display tracking-wider uppercase text-studioBlue">RECORDING SESSIONS</span>
+                        <span class="w-1.5 h-1.5 rounded-none bg-studioBlue"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-studioLight group-hover:text-studioRed transition-colors uppercase">CAPTURA DE DIRECTOS</h4>
+                    <p class="text-xs text-studioLight/50 mt-2 font-light leading-relaxed">Producción impecable para solistas y bandas alternativas en busca de su identidad acústica.</p>
+                </div>
+
+                <!-- Editorial Image Item 2 -->
+                <div class="flex flex-col group md:translate-y-8">
+                    <div class="relative overflow-hidden aspect-[3/4] border border-studioLight/10 p-2 bg-studioDark mb-6">
+                        <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=600" alt="Podcast de alta gama" class="w-full h-full object-cover filter grayscale hover:grayscale-0 duration-500 ease-in-out">
+                        <span class="absolute top-4 right-4 text-[10px] font-display tracking-widest bg-studioDark text-studioLight px-2 py-1 uppercase">CABINA PODCAST</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-[10px] font-display tracking-wider uppercase text-studioYellow">PODCAST BROADCAST</span>
+                        <span class="w-1.5 h-1.5 rounded-none bg-studioYellow"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-studioLight group-hover:text-studioRed transition-colors uppercase">PRODUCCIÓN MULTICÁMARA</h4>
+                    <p class="text-xs text-studioLight/50 mt-2 font-light leading-relaxed">Episodios y contenidos optimizados para su difusión directa en Spotify, YouTube y redes.</p>
+                </div>
+
+                <!-- Editorial Image Item 3 -->
+                <div class="flex flex-col group">
+                    <div class="relative overflow-hidden aspect-[3/4] border border-studioLight/10 p-2 bg-studioDark mb-6">
+                        <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=600" alt="Sesión de fotos de moda" class="w-full h-full object-cover filter grayscale hover:grayscale-0 duration-500 ease-in-out">
+                        <span class="absolute top-4 right-4 text-[10px] font-display tracking-widest bg-studioDark text-studioLight px-2 py-1 uppercase">ESTUDIO DE FOTOS</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-[10px] font-display tracking-wider uppercase text-studioRed">PUBLICIDAD Y MODA</span>
+                        <span class="w-1.5 h-1.5 rounded-none bg-studioRed"></span>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-studioLight group-hover:text-studioRed transition-colors uppercase">ESTÉTICA PUBLICITARIA</h4>
+                    <p class="text-xs text-studioLight/50 mt-2 font-light leading-relaxed">Sesiones fotográficas de alta gama con esquemas de luz moldeados a la identidad visual de la marca.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT & MAP (SANTA MERCEDES 235, SMP) -->
+    <section id="contacto" class="relative py-24 bg-studioGray/10 border-t border-studioLight/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Contact Details -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div>
+                        <span class="font-display text-xs uppercase tracking-super text-studioRed">RESERVAS & VISITAS</span>
+                        
+                        <!-- Striking Text Brand Title (No Image, No redundant subtitle) -->
+                        <div class="flex items-center gap-4 mt-4 mb-2 select-none">
+                            <span class="font-display font-black text-4xl tracking-tight text-studioLight">
+                                369HZ<span class="text-studioRed">STUDIO</span>
+                            </span>
+                        </div>
+
+                        <p class="text-xs text-studioLight/60 leading-relaxed max-w-sm mt-4">
+                            Ubicados estratégicamente en San Martín de Porres. Para asegurar un trato exclusivo y personalizado, todas las cotizaciones y reservas se gestionan directamente a través de nuestro Asistente Inteligente enlazado a nuestro canal directo de WhatsApp.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Dirección -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 border border-studioLight/15 flex items-center justify-center text-studioRed">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-[10px] tracking-wider text-studioLight/50 uppercase">Dirección Principal</h4>
+                                <p class="text-xs text-studioLight">Santa Mercedes 235, SMP, Lima</p>
+                            </div>
+                        </div>
+
+                        <!-- Contacto Teléfono -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 border border-studioLight/15 flex items-center justify-center text-studioYellow">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-[10px] tracking-wider text-studioLight/50 uppercase">Contacto Directo / WhatsApp</h4>
+                                <p class="text-xs text-studioLight">947 327 887</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Connect Action Button -->
+                    <div class="pt-4">
+                        <button onclick="openNeo('¡Hola! Deseo cotizar los espacios de grabación y fotografía.')" class="bg-studioRed hover:bg-studioRed/90 text-white font-display text-xs uppercase tracking-ultra px-8 py-4 transition-all duration-300 btn-hover-glow inline-flex items-center gap-3">
+                            <i data-lucide="message-square" class="w-4 h-4"></i> Iniciar Cotización por WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Visual Map Container -->
+                <div class="lg:col-span-6 bg-studioGray/50 border border-studioLight/10 p-8 relative">
+                    <div class="absolute top-0 right-0 w-24 h-[1px] bg-studioRed"></div>
+                    <div class="absolute bottom-0 left-0 w-[1px] h-24 bg-studioBlue"></div>
+
+                    <h3 class="font-display text-sm uppercase tracking-wider text-studioLight mb-6">UBICACIÓN EN LIMA NORTE</h3>
+                    
+                    <div class="border border-studioLight/10 p-1.5 bg-studioDark/80">
+                        <div class="bg-studioGray h-64 flex flex-col items-center justify-center relative overflow-hidden">
+                            <!-- Background dark minimal pattern to simulate elegant maps -->
+                            <div class="absolute inset-0 opacity-25 bg-[radial-gradient(#F5F5F5_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                            <div class="z-10 text-center px-4">
+                                <span class="font-display text-xs text-studioRed uppercase tracking-widest block mb-2">369HZ MAPS</span>
+                                <p class="text-xs text-studioLight font-bold mb-1">Santa Mercedes 235, SMP</p>
+                                <p class="text-[10px] text-studioLight/60 max-w-xs mx-auto">San Martín de Porres, Lima (Zona de Acceso Seguro y Tranquilo)</p>
+                                <a href="https://maps.google.com/?q=Santa+Mercedes+235,+SMP,+Lima" target="_blank" class="mt-6 inline-block bg-studioDark border border-studioLight/20 hover:border-studioRed px-6 py-2.5 text-[10px] font-display uppercase tracking-widest text-studioLight hover:text-studioRed transition-colors">
+                                    Abrir en Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-studioDark border-t border-studioLight/10 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start mb-12">
+                
+                <div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-display font-black text-xl tracking-wider text-studioLight">
+                            369HZ<span class="text-studioRed">STUDIO</span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-studioLight/40 mt-4 leading-relaxed max-w-sm">
+                        El primer santuario creativo premium y sofisticado del Cono Norte. Grabación, Podcast y Fotografía sin compromisos.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-xs tracking-widest text-studioRed uppercase mb-4">Navegación</h4>
+                    <ul class="space-y-2 text-xs text-studioLight/60">
+                        <li><a href="#experiencia" class="hover:text-studioRed transition-colors">Nuestra Filosofía</a></li>
+                        <li><a href="#espacios" class="hover:text-studioRed transition-colors">Espacios e Instalaciones</a></li>
+                        <li><a href="#galeria" class="hover:text-studioRed transition-colors">Proyectos Editoriales</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-xs tracking-widest text-studioBlue uppercase mb-4">Canales Digitales</h4>
+                    <ul class="space-y-2 text-xs text-studioLight/60">
+                        <li><a href="https://wa.me/51947327887" class="hover:text-studioBlue transition-colors">WhatsApp Soporte</a></li>
+                        <li><a href="#contacto" class="hover:text-studioBlue transition-colors">Ubicación SMP</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Fine signature bottom bar -->
+            <div class="border-t border-studioLight/5 pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-studioLight/30 uppercase tracking-widest">
+                <span>© 2026 369HZ Studio. Todos los derechos reservados.</span>
+                <span class="mt-4 sm:mt-0">Santa Mercedes 235, SMP • Lima</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==================== PREMIUM ASSISTANT "NEO369" ==================== -->
+    <div id="neo-chat-container" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        
+        <!-- Chat Bubble Trigger -->
+        <button id="neo-trigger" onclick="toggleNeoChat()" class="bg-studioDark border border-studioRed text-studioLight w-16 h-16 flex flex-col items-center justify-center transition-all duration-300 hover:scale-105 btn-hover-glow relative group">
+            <span class="absolute -top-2 -right-2 bg-studioRed text-[8px] text-white px-1.5 py-0.5 uppercase tracking-wider font-display font-bold">ONLINE</span>
+            <div class="w-1.5 h-1.5 rounded-full bg-studioYellow absolute top-2 right-2 animate-ping"></div>
+            <i data-lucide="message-square" class="w-5 h-5 text-studioRed group-hover:text-studioLight transition-colors"></i>
+            <span class="text-[8px] tracking-widest font-display text-studioLight mt-1">NEO369</span>
+        </button>
+
+        <!-- Chat Widget Window (Elegant Minimal UI) -->
+        <div id="neo-chat-window" class="hidden w-80 sm:w-96 bg-studioDark border border-studioLight/15 flex flex-col overflow-hidden mt-4 shadow-2xl relative">
+            
+            <!-- Absolute Fine Accents -->
+            <div class="absolute top-0 left-0 w-2 h-full bg-studioRed"></div>
+
+            <!-- Header -->
+            <div class="bg-studioGray/90 p-4 pl-6 border-b border-studioLight/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-8 h-8 rounded-none border border-studioRed flex items-center justify-center bg-studioDark">
+                            <span class="text-[10px] font-display font-black text-studioRed select-none">369</span>
+                        </div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-studioBlue absolute -bottom-0.5 -right-0.5 border border-studioDark"></div>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-xs font-bold uppercase text-studioLight tracking-wider">NEO369 • ASISTENTE</h4>
+                        <span class="text-[9px] text-studioLight/40 tracking-widest uppercase block">369HZ STUDIO VIRTUAL</span>
+                    </div>
+                </div>
+                <button onclick="toggleNeoChat()" class="text-studioLight/60 hover:text-studioRed">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages" class="p-6 h-72 overflow-y-auto space-y-4 bg-studioDark/90 flex flex-col">
+                <!-- Neo Welcome -->
+                <div class="bg-studioGray border border-studioLight/5 p-3 max-w-[85%] self-start text-xs text-studioLight/90 font-light">
+                    <p class="font-display text-[9px] text-studioRed uppercase tracking-wider mb-1 font-bold">Neo369</p>
+                    Hola, creador. Bienvenido al espectro nocturno de 369HZ Studio. Estoy listo para ayudarte a cotizar o agendar tu sesión exclusiva en SMP. ¿Qué espacio o consulta deseas explorar hoy?
+                </div>
+            </div>
+
+            <!-- Pre-defined quick options styled like a premium magazine menu -->
+            <div class="p-4 bg-studioGray/40 border-t border-studioLight/5 space-y-2">
+                <p class="text-[8px] tracking-super font-display text-studioLight/40 uppercase mb-2">Presiona una opción para consultar:</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="sendQuickQuery('¿Cuáles son los costos de alquiler por sala?')" class="text-[10px] font-display uppercase tracking-widest bg-studioDark hover:bg-studioRed hover:text-white border border-studioLight/10 px-3 py-1.5 text-studioLight/80 transition-colors text-left w-full">
+                        💰 Costos de Sala (Grabación, Podcast, Foto)
+                    </button>
+                    <button onclick="sendQuickQuery('¿Qué disponibilidad de fechas tienen actualmente?')" class="text-[10px] font-display uppercase tracking-widest bg-studioDark hover:bg-studioBlue hover:text-white border border-studioLight/10 px-3 py-1.5 text-studioLight/80 transition-colors text-left w-full">
+                        ⏰ Disponibilidad y Reservas Directas
+                    </button>
+                    <button onclick="sendQuickQuery('¿Cómo funciona el alquiler de espacios?')" class="text-[10px] font-display uppercase tracking-widest bg-studioDark hover:bg-studioYellow hover:text-studioDark hover:font-bold border border-studioLight/10 px-3 py-1.5 text-studioLight/80 transition-colors text-left w-full">
+                        🎸 Alquiler de Espacios e Instrumentos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input area directing to live chat fallback / WhatsApp link -->
+            <div class="p-4 bg-studioGray border-t border-studioLight/10 flex items-center gap-2">
+                <input id="chat-user-input" type="text" placeholder="Escribe tu consulta aquí..." class="bg-studioDark border border-studioLight/15 text-xs text-studioLight px-3 py-2 focus:outline-none w-full focus:border-studioRed">
+                <button onclick="handleUserSentMessage()" class="bg-studioRed hover:bg-studioRed/90 text-white p-2 flex items-center justify-center transition-colors">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </div>
+            
+            <!-- Link to WhatsApp note -->
+            <div class="p-2 bg-studioDark border-t border-studioLight/5 text-center">
+                <span class="text-[8px] tracking-widest text-studioLight/40 uppercase">TUS CONSULTAS TE DERIVARÁN DIRECTO A WHATSAPP</span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==================== LOGIC / INTERACTION ==================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Trigger Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        if (menuBtn) {
+            menuBtn.addEventListener('click', toggleMenu);
+        }
+
+        // Neo369 Assistant Window Logic
+        const neoChatWindow = document.getElementById('neo-chat-window');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatUserInput = document.getElementById('chat-user-input');
+
+        function toggleNeoChat() {
+            neoChatWindow.classList.toggle('hidden');
+            // Auto scroll to bottom
+            setTimeout(() => {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 100);
+        }
+
+        // Directly open Neo with customized message payload
+        function openNeo(initialQuery) {
+            if (neoChatWindow.classList.contains('hidden')) {
+                neoChatWindow.classList.remove('hidden');
+            }
+            sendQuickQuery(initialQuery);
+        }
+
+        // Predefined answers mapping
+        const responseData = {
+            '¿Cuáles son los costos de alquiler por sala?': 'Ofrecemos excelentes tarifas competitivas y personalizadas para grabaciones de música, producción de podcasts y fotografía comercial.\n\nPara brindarte la cotización exacta del espacio que necesitas, haz clic en el botón de abajo y te conectaré directamente con el dueño por WhatsApp.',
+            '¿Qué disponibilidad de fechas tienen actualmente?': 'Manejamos reservas bajo previa confirmación para garantizar la exclusividad del estudio. Cuéntame qué fecha y rango de horas tienes en mente.\n\nTe conectaré directamente con nuestro canal de WhatsApp para agendar tu bloque de inmediato.',
+            '¿Cómo funciona el alquiler de espacios?': 'Puedes alquilar cualquiera de nuestras salas (Grabación, Podcast, Fotografía) por bloques u horas. Si necesitas algún soporte técnico o instrumento adicional, coordinamos la disponibilidad en tiempo real.\n\nEscríbenos directamente a WhatsApp para detallar los elementos de tu sesión.'
+        };
+
+        function sendQuickQuery(query) {
+            appendMessage(query, 'user');
+            
+            setTimeout(() => {
+                let answer = responseData[query] || "Excelente consulta. Para coordinar los detalles de tu sesión, disponibilidad y tarifas especiales, te derivaré en un instante con el dueño en WhatsApp.";
+                appendMessage(answer, 'neo');
+                
+                // Append Redirect Call To Action link (WhatsApp: 947327887) inside chat
+                appendWhatsAppRedirectButton(query);
+            }, 600);
+        }
+
+        function handleUserSentMessage() {
+            const val = chatUserInput.value.trim();
+            if(!val) return;
+            chatUserInput.value = '';
+            
+            appendMessage(val, 'user');
+            setTimeout(() => {
+                appendMessage(`Entendido. He procesado tu consulta: "${val}". Presiona el siguiente botón para que el dueño te brinde el soporte y presupuesto exacto vía WhatsApp.`, 'neo');
+                appendWhatsAppRedirectButton(val);
+            }, 600);
+        }
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                msgDiv.className = "bg-studioRed/10 border border-studioRed/20 p-3 max-w-[85%] self-end text-xs text-studioLight/90";
+                msgDiv.innerHTML = `
+                    <p class="font-display text-[9px] text-studioYellow uppercase tracking-wider mb-1">Tú</p>
+                    ${text.replace(/\n/g, '<br>')}
+                `;
+            } else {
+                msgDiv.className = "bg-studioGray border border-studioLight/5 p-3 max-w-[85%] self-start text-xs text-studioLight/90";
+                msgDiv.innerHTML = `
+                    <p class="font-display text-[9px] text-studioRed uppercase tracking-wider mb-1">Neo369</p>
+                    ${text.replace(/\n/g, '<br>')}
+                `;
+            }
+            
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendWhatsAppRedirectButton(contextQuery) {
+            const containerDiv = document.createElement('div');
+            containerDiv.className = "self-center my-2 w-full px-4";
+            
+            const encodedText = encodeURIComponent(`Hola 369HZ Studio. Estuve coordinando con tu asistente Neo369 acerca de: "${contextQuery}". Deseo cotizar mi espacio en el estudio de SMP.`);
+            const waUrl = `https://wa.me/51947327887?text=${encodedText}`;
+            
+            containerDiv.innerHTML = `
+                <a href="${waUrl}" target="_blank" class="block text-center bg-studioYellow text-studioDark font-display font-bold text-[10px] tracking-super uppercase py-2.5 hover:bg-white transition-colors">
+                    Iniciar WhatsApp Directo (947 327 887)
+                </a>
+            `;
+            chatMessages.appendChild(containerDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Allow pressing Enter to send message
+        chatUserInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                handleUserSentMessage();
+            }
+        });
+
+        // Elegant Dynamic Scroll Headers
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-studioDark', 'shadow-lg');
+                header.classList.remove('bg-studioDark/90');
+            } else {
+                header.classList.add('bg-studioDark/90');
+                header.classList.remove('bg-studioDark', 'shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
